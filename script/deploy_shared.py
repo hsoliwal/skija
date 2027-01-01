@@ -10,7 +10,7 @@ def main():
   build_shared.main()
 
   # Update poms
-  rev = revision.revision()
+  rev = revision.revision(dry_run=args.dry_run)
 
   os.chdir(common.root + '/shared')
 
@@ -32,7 +32,7 @@ def main():
           common.mvn,
           '--batch-mode',
           '--settings', 'deploy/settings.xml',
-          '-Dspace.username'  + os.getenv("USER_NAME"),
+          '-Dspace.username=' + os.getenv("USER_NAME"),
           '-Dspace.password=' + os.getenv('SPACE_TOKEN'),
           'deploy:deploy-file',
           "-Dfile=target/skija-shared-" + rev + ".jar",

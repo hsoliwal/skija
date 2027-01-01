@@ -10,7 +10,7 @@ def main():
   build.main()
 
   # Update poms
-  rev = revision.revision()
+  rev = revision.revision(dry_run=args.dry_run)
 
   os.chdir(common.root + '/platform')
   artifact = "skija-" + common.classifier
